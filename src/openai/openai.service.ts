@@ -21,7 +21,7 @@ const ASSISTANT_SYSTEM_PROMPT =
 @Injectable()
 export class OpenaiService {
   private readonly aiClient: OpenAI;
-  private readonly modelVersion = 'gpt-3.5-turbo';
+  private readonly modelVersion = 'gpt-4o-mini';
 
   constructor() {
     this.aiClient = new OpenAI({
@@ -41,7 +41,7 @@ export class OpenaiService {
   async askWithToolCalling(
     userQuery: string,
   ): Promise<OpenAI.Chat.Completions.ChatCompletionMessage> {
-    const availableTools = this.getToolDefinitions();
+    const availableTools: OpenAI.Chat.Completions.ChatCompletionTool[] = this.getToolDefinitions();
 
     const completionResponse = await this.aiClient.chat.completions.create({
       model: this.modelVersion,
@@ -59,7 +59,7 @@ export class OpenaiService {
       tool_choice: 'auto',
     });
 
-    return completionResponse.choices[0].message;
+    return completionResponse.choices[0]?.message;
   }
 
   /**

@@ -26,6 +26,7 @@ export class AgentService {
     const initialResponse =
       await this.openaiService.askWithToolCalling(userQuery);
 
+      // start point to implement multitool calling:)
     const requestedTool = initialResponse.tool_calls?.[0];
 
     if (

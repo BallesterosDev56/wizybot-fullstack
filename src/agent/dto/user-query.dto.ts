@@ -7,7 +7,7 @@ export class UserQueryDto {
     example: 'I am looking for a phone',
     minLength: 1,
   })
-  @IsString()
+  @IsString({message: "The input must be a string"})
   @IsNotEmpty()
   @MinLength(1)
   query: string;
